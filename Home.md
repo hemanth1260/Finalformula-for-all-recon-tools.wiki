@@ -1,3 +1,4 @@
+crt.sh : curl -s https://crt.sh/\?q\=\%.paytm.com\&output\=json | jq -r '.[].name_value' | sed 's/\*\.//g' | sort -u
 
 httprobe: cat paytm.com.txt | httprobe -c 50 -t 3000 | tee -a ~/tools/lazyrecon/paytm.com/recon-2019-09-26/live-responsible.txt
 
